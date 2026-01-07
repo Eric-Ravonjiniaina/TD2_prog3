@@ -1,6 +1,6 @@
 package model;
 
-public enum continentEnum {
+public enum ContinentEnum {
     AFRICA,
     EUROPA,
     ASIA,

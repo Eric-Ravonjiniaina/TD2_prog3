@@ -5,8 +5,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    // static String URL = System.getenv("JDBC_URL");
-    static String URL = "jdbc:postgresql://localhost:5432/mini_football_db";
+//    static String URL = System.getenv("JDBC_URL");
+static String URL = "jdbc:postgresql://localhost:5432/mini_football_db";
     static String USERNAME = "mini_football_db_manager";
     static String PASSWORD = "123456";
 

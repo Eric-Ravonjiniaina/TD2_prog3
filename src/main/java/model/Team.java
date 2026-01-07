@@ -1,20 +1,33 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class Team {
     private int id;
     private String name;
-    private int age;
-    private PlayerPositionEnum position;
-    private Team team;
+    private ContinentEnum continent;
+    private List<Player> players = new ArrayList<>();
 
-    public Team(int id, String name, int age, PlayerPositionEnum position, Team team) {
+    public Team(int id, String name, ContinentEnum continent, ArrayList<Player> players) {
         this.id = id;
         this.name = name;
-        this.age = age;
-        this.position = position;
-        this.team = team;
+        this.continent = continent;
+        this.players = (players != null) ? players : new ArrayList<>();
+    }
+
+    public Integer getPlayersCount() {
+        if (this.players == null) {
+            return 0;
+        }
+        return this.players.size();
+    }
+
+    public Team(int id, String name, ContinentEnum continent) {
+        this.id = id;
+        this.name = name;
+        this.continent = continent;
     }
 
     public int getId() {
@@ -33,40 +46,32 @@ public class Team {
         this.name = name;
     }
 
-    public int getAge() {
-        return age;
+    public ContinentEnum getContinent() {
+        return continent;
     }
 
-    public void setAge(int age) {
-        this.age = age;
+    public void setContinent(ContinentEnum continent) {
+        this.continent = continent;
     }
 
-    public PlayerPositionEnum getPosition() {
-        return position;
+    public List<Player> getPlayers() {
+        return players;
     }
 
-    public void setPosition(PlayerPositionEnum position) {
-        this.position = position;
-    }
-
-    public Team getTeam() {
-        return team;
-    }
-
-    public void setTeam(Team team) {
-        this.team = team;
+    public void setPlayers(List<Player> players) {
+        this.players = players;
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Team team1 = (Team) o;
-        return id == team1.id && age == team1.age && Objects.equals(name, team1.name) && position == team1.position && Objects.equals(team, team1.team);
+        Team team = (Team) o;
+        return id == team.id && Objects.equals(name, team.name) && continent == team.continent && Objects.equals(players, team.players);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, age, position, team);
+        return Objects.hash(id, name, continent, players);
     }
 
     @Override
@@ -74,10 +79,8 @@ public class Team {
         return "Team{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
-                ", age=" + age +
-                ", position=" + position +
-                ", team=" + team +
+                ", continent=" + continent +
+                ", players=" + players +
                 '}';
     }
-
 }

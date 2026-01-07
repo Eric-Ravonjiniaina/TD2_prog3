@@ -6,14 +6,20 @@ import java.util.Objects;
 public class Player {
     private int id;
     private String name;
-    private continentEnum continent;
-    private List<Player> players;
+    private int age;
+    private PlayerPositionEnum position;
+    private Team team;
 
-    public Player(int id, String name, continentEnum continent, List<Player> players) {
+    public String getTeamName() {
+        return this.name;
+    }
+
+    public Player(int id, String name, int age, PlayerPositionEnum position, Team team) {
         this.id = id;
         this.name = name;
-        this.continent = continent;
-        this.players = players;
+        this.age = age;
+        this.position = position;
+        this.team = team;
     }
 
     public int getId() {
@@ -32,32 +38,40 @@ public class Player {
         this.name = name;
     }
 
-    public continentEnum getContinent() {
-        return continent;
+    public int getAge() {
+        return age;
     }
 
-    public void setContinent(continentEnum continent) {
-        this.continent = continent;
+    public void setAge(int age) {
+        this.age = age;
     }
 
-    public List<Player> getPlayers() {
-        return players;
+    public PlayerPositionEnum getPosition() {
+        return position;
     }
 
-    public void setPlayers(List<Player> players) {
-        this.players = players;
+    public void setPosition(PlayerPositionEnum position) {
+        this.position = position;
+    }
+
+    public Team getTeam() {
+        return team;
+    }
+
+    public void setTeam(Team team) {
+        this.team = team;
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Player player = (Player) o;
-        return id == player.id && Objects.equals(name, player.name) && continent == player.continent && Objects.equals(players, player.players);
+        return id == player.id && age == player.age && Objects.equals(name, player.name) && position == player.position && Objects.equals(team, player.team);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, continent, players);
+        return Objects.hash(id, name, age, position, team);
     }
 
     @Override
@@ -65,8 +79,10 @@ public class Player {
         return "Player{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
-                ", continent=" + continent +
-                ", players=" + players +
+                ", age=" + age +
+                ", position=" + position +
+                ", team=" + team +
                 '}';
     }
+
 }
